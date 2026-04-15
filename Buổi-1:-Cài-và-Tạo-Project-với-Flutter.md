@@ -29,6 +29,7 @@
 
 
 ## TREE Kiến trúc
+```
 lib/
 │
 ├── main.dart                  # Entry point (chạy app từ đây)
@@ -129,3 +130,4 @@ lib/
 │       ├── custom_button.dart     # Button custom
 │       ├── custom_textfield.dart  # Input custom
 │       ├── loading_widget.dart    # Loading spinner
+```
