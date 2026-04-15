@@ -26,3 +26,106 @@
 
 ## 8. KHởi tạo lại Project
 <img width="1086" height="807" alt="Ảnh màn hình 2026-04-08 lúc 10 45 27" src="https://github.com/user-attachments/assets/2cb86693-438d-412e-88d0-bb618389dab5" />
+
+
+## TREE Kiến trúc
+lib/
+│
+├── main.dart                  # Entry point (chạy app từ đây)
+├── app.dart                   # Cấu hình MaterialApp, theme, router
+│
+├── core/                      # 🔥 Dùng chung toàn app (KHÔNG chứa business logic)
+│   │
+│   ├── constants/             
+│   │   ├── app_colors.dart    # Define màu (primary, background...)
+│   │   ├── app_texts.dart     # Text cố định (title, label...)
+│   │
+│   ├── theme/
+│   │   ├── app_theme.dart     # ThemeData (light/dark mode)
+│   │
+│   ├── router/
+│   │   ├── app_router.dart    # Điều hướng (go_router / Navigator)
+│   │
+│   ├── utils/
+│       ├── helpers.dart       # Hàm tiện ích (format date, validate...)
+│
+├── data/                      # 🔥 Tầng DATA (không liên quan UI)
+│   │
+│   ├── models/                # Object data (structure)
+│   │   ├── user_model.dart    # User: level, exp, gold...
+│   │   ├── task_model.dart    # Task: title, done, exp reward
+│   │   ├── quest_model.dart   # Quest: nhiệm vụ lớn
+│   │
+│   ├── datasources/           
+│   │   ├── remote/            
+│   │   │   ├── firebase_service.dart  
+│   │   │   # Gọi Firebase (Auth, Firestore)
+│   │   │
+│   │   ├── local/             
+│   │       ├── local_storage.dart    
+│   │       # Lưu local (SharedPreferences, Hive)
+│   │
+│   ├── repositories/          # 🧠 Lớp trung gian (RẤT QUAN TRỌNG)
+│       ├── auth_repository.dart   
+│       # xử lý login/logout (gọi service bên dưới)
+│
+│       ├── task_repository.dart   
+│       # xử lý logic task (add, update, delete)
+│
+│       ├── quest_repository.dart  
+│       # xử lý quest
+│
+├── features/                  # 🔥 Chia theo chức năng (BEST PRACTICE)
+│   │
+│   ├── auth/                  # 👉 Feature đăng nhập
+│   │   │
+│   │   ├── screens/           
+│   │   │   ├── login_screen.dart     # UI login
+│   │   │   ├── register_screen.dart  # UI đăng ký
+│   │   │
+│   │   ├── providers/         
+│   │   │   ├── auth_provider.dart    
+│   │   │   # State login (user, loading...)
+│   │   │
+│   │   ├── widgets/           
+│   │       ├── auth_form.dart # Form nhập email/password
+│
+│   ├── home/                  # 👉 Màn chính
+│   │   ├── screens/
+│   │   │   ├── home_screen.dart   # Dashboard
+│   │   │
+│   │   ├── providers/
+│   │       ├── home_provider.dart # State tổng (user info...)
+│
+│   ├── task/                  # 👉 Feature TASK (core của app bạn)
+│   │   │
+│   │   ├── screens/
+│   │   │   ├── task_list_screen.dart   # Danh sách task
+│   │   │   ├── add_task_screen.dart    # Thêm task
+│   │   │
+│   │   ├── providers/
+│   │   │   ├── task_provider.dart      
+│   │   │   # quản lý state list task
+│   │   │
+│   │   ├── widgets/
+│   │       ├── task_item.dart          # UI từng task
+│
+│   ├── quest/                 # 👉 Nhiệm vụ lớn (RPG)
+│   │   ├── screens/
+│   │   │   ├── quest_screen.dart
+│   │   │
+│   │   ├── providers/
+│   │       ├── quest_provider.dart
+│
+│   ├── profile/               # 👉 Hồ sơ người dùng
+│       ├── screens/
+│       │   ├── profile_screen.dart
+│       │
+│       ├── providers/
+│           ├── profile_provider.dart
+│
+├── shared/                    # 🔁 Dùng lại nhiều nơi (UI chung)
+│   ├── widgets/
+│       ├── custom_button.dart     # Button custom
+│       ├── custom_textfield.dart  # Input custom
+│       ├── loading_widget.dart    # Loading spinner
